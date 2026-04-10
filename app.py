@@ -31,6 +31,7 @@ from drug_safety.safety_check import check_drug_safety
 from diabetes_prediction.predict_diabetes import predict_diabetes
 #from heart_prediction.predict_heart import predict_ecg, is_model_available, CLASS_DESCRIPTIONS
 from heart_prediction.predict_heart_disease import predict_heart_disease
+from heart_prediction.heart_ecg_predict import predict_heart_ecg
 from kidney_prediction.predict_kidney import predict_kidney_disease
 from kidney_prediction.kidney_ct_predict import predict_kidney_ct
 
@@ -322,7 +323,7 @@ with tab4:
 
     heart_tab1, heart_tab2 = st.tabs([
         "🧪 Clinical Data Prediction",
-        "🖼️ ECG Image Analysis (Coming Soon)"
+        "🖼️ ECG Image Analysis "
     ])
 
     # =================================================
@@ -516,10 +517,39 @@ with tab4:
     # =================================================
     with heart_tab2:
 
-        st.info(
-            "🚧 ECG Image Analysis module is currently under development.\n\n"
-            "This feature will use a Vision Transformer model for ECG classification."
+        st.subheader("🖼️ ECG Image-Based Heart Disease Detection")
+
+        st.write(
+            "Upload an ECG image to detect potential heart abnormalities using a deep learning model."
         )
+
+        uploaded_image = st.file_uploader(
+            "Upload ECG Image",
+            type=["jpg", "jpeg", "png"]
+        )
+
+        if uploaded_image is not None:
+
+            st.image(uploaded_image, caption="Uploaded ECG Image", use_container_width=True)
+
+            if st.button("Analyze ECG Image"):
+
+                with st.spinner("Analyzing ECG image..."):
+
+                    prediction, confidence = predict_heart_ecg(uploaded_image)
+
+                st.success("Analysis Complete")
+
+                st.markdown("### Prediction Result")
+
+                st.write(f"**Detected Condition:** {prediction}")
+                st.write(f"**Confidence:** {confidence:.2%}")
+
+                # 🔥 Medical Interpretation Layer (VERY IMPORTANT FOR PROJECT VALUE)
+                if prediction.lower() == "normal":
+                    st.success("✅ No significant heart abnormality detected.")
+                else:
+                    st.error("⚠️ Possible heart abnormality detected. Please consult a cardiologist.")
 
 # =================================================
 # TAB 5: KIDNEY DISEASE DETECTION
