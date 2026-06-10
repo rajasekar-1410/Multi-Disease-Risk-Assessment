@@ -497,7 +497,7 @@ elif st.session_state.page == "heart":
 
                     prediction, confidence = predict_heart_ecg(uploaded_image)
 
-                st.success("Analysis Complete")
+                st.success("Analysis Completed")
 
                 st.markdown("### Prediction Result")
 
@@ -687,7 +687,7 @@ elif st.session_state.page == "kidney":
 
                     prediction, confidence = predict_kidney_ct(uploaded_image)
 
-                st.success("Analysis Complete")
+                st.success("Analysis Completed")
 
                 st.markdown("### Prediction Result")
 
